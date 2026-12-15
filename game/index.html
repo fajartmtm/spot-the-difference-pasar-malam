@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar Malam — Spot the Difference</title>
+<meta name="description" content="Game cari perbedaan bertema pasar malam dan warung kopi Indonesia. Find 7 differences in each of 4 hand-drawn scenes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Pasar Malam <em>Spot the Difference</em></h1>
+        <p>Cari <b>7 perbedaan</b> di tiap gambar &middot; Find 7 differences in every scene</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Skor dan waktu">
+      <div class="stat"><small>LEVEL</small><strong id="hudLevel">1 / 4</strong></div>
+      <div class="stat score"><small>SKOR / SCORE</small><strong id="hudScore">0</strong></div>
+      <div class="stat"><small>WAKTU / TIME</small><strong id="hudTime">00:00</strong></div>
+      <div class="stat best"><small>TERBAIK / BEST</small><strong id="hudBest">0</strong></div>
+    </div>
+  </header>
+
+  <section class="levelbar">
+    <div>
+      <h2 id="levelTitle">Warung Kopi Senja</h2>
+      <p id="levelSub">Coffee stall at dusk</p>
+    </div>
+    <div class="remaining" aria-live="polite">
+      <span class="remaining-label">Sisa perbedaan<br><small>Remaining</small></span>
+      <strong id="remainingNum">7</strong>
+      <span class="dots" id="dots" aria-hidden="true"></span>
+    </div>
+    <nav class="levels" id="levelTabs" aria-label="Pilih level"></nav>
+  </section>
+
+  <section class="stage" id="stage">
+    <figure class="panel">
+      <figcaption><span class="tag a">A</span> Gambar asli <small>Original</small></figcaption>
+      <canvas id="cvA" width="600" height="450" tabindex="0" role="img"
+        aria-label="Gambar A. Klik perbedaan, atau gerakkan penanda dengan tombol panah lalu tekan Enter."></canvas>
+    </figure>
+    <div class="vs" aria-hidden="true">?</div>
+    <figure class="panel">
+      <figcaption><span class="tag b">B</span> Gambar pembanding <small>Spot the changes</small></figcaption>
+      <canvas id="cvB" width="600" height="450" tabindex="0" role="img"
+        aria-label="Gambar B. Klik perbedaan, atau gerakkan penanda dengan tombol panah lalu tekan Enter."></canvas>
+    </figure>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="card">
+        <div class="stars" id="ovStars" aria-hidden="true">&#9733;&#9733;&#9733;</div>
+        <h2 id="ovTitle">Level selesai!</h2>
+        <p id="ovText"></p>
+        <div class="ovstats" id="ovStats"></div>
+        <button class="primary" id="ovBtn" type="button">Level berikutnya &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button id="btnHint" type="button">&#128161; Petunjuk / Hint <span id="hintLeft" class="pill">3</span></button>
+    <button id="btnRestart" type="button">&#8635; Ulang level / Restart</button>
+    <button id="btnSound" type="button" aria-pressed="true">&#128266; Suara / Sound: ON</button>
+    <p class="keys">Mouse: klik bedanya &middot; Keyboard: <kbd>&larr;&uarr;&darr;&rarr;</kbd> gerak,
+      <kbd>Enter</kbd> pilih, <kbd>Tab</kbd> pindah gambar, <kbd>H</kbd> petunjuk</p>
+  </section>
+
+  <p class="toast" id="toast" aria-live="polite">Klik salah satu gambar di titik yang berbeda. Klik salah mengurangi skor!</p>
+  <footer>Original hand-coded canvas art &middot; works fully offline &middot; no downloads, no network</footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
